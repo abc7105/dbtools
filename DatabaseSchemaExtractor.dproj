@@ -1,0 +1,20 @@
+program DatabaseSchemaExtractor;
+
+uses
+  Vcl.Forms,
+  MainUnit in 'MainUnit.pas' {MainForm},
+  ConfigFormUnit in 'ConfigFormUnit.pas' {ConfigForm},
+  DBConnectionManagerUnit in 'DBConnectionManagerUnit.pas',
+  SchemaExtractorUnit in 'SchemaExtractorUnit.pas',
+  DataModuleUnit in 'DataModuleUnit.pas' {DataModule1: TDataModule};
+
+{$R *.res}
+
+begin
+  Application.Initialize;
+  Application.MainFormOnTaskbar := True;
+  Application.CreateForm(TMainForm, MainForm);
+  Application.CreateForm(TConfigForm, ConfigForm);
+  Application.CreateForm(TDataModule1, DataModule1);
+  Application.Run;
+end.
